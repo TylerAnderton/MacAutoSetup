@@ -68,6 +68,7 @@ cask "microsoft-outlook"
 # cask "chatgpt" 
 cask "google-gemini"
 # cask "claude" # desktop app; pre-installed on work machine
+cask "claude-duet"
 cask "claude-code"
 # cask "cursor" # pre-installed on work machine
 # cask "windsurf"

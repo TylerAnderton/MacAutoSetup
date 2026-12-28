@@ -117,6 +117,10 @@ if.app-id = 'com.anthropic.claudefordesktop'
 run = 'move-node-to-workspace C'
 
 [[on-window-detected]]
+if.app-id = 'com.anthropic.aibo.macOS'
+run = 'move-node-to-workspace C'
+
+[[on-window-detected]]
 if.app-id = 'com.google.GeminiMacOS'
 run = 'move-node-to-workspace C'
 
