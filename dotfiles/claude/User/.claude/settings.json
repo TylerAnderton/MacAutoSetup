@@ -112,7 +112,8 @@
     "skill-creator@claude-plugins-official": true,
     "slack@claude-plugins-official": false,
     "superpowers@claude-plugins-official": false,
-    "plannotator@plannotator": true
+    "plannotator@plannotator": true,
+    "plannotator-run@plannotator": true
   },
   "extraKnownMarketplaces": {
     "plannotator": {
@@ -123,11 +124,10 @@
       "autoUpdate": true
     }
   },
+  "outputStyle": "Proactive",
   "effortLevel": "medium",
   "theme": "auto",
   "editorMode": "vim",
   "inputNeededNotifEnabled": true,
-  "agentPushNotifEnabled": true,
-  "model": "sonnet",
-  "outputStyle": "Proactive"
+  "agentPushNotifEnabled": true
 }
