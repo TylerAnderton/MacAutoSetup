@@ -1,0 +1,31 @@
+---
+description: Branching, rebases, MR targets, and MR descriptions — follow docs/technical/git-workflow.md
+alwaysApply: true
+---
+
+# Git workflow (cite)
+
+For **branch names**, **rebase parents**, **feature MR targets**, **promotion**
+onto `staging` / `main`, **submodule pins**, and **worktrees**, open and follow
+[`docs/technical/git-workflow.md`](../../docs/technical/git-workflow.md). Do not invent parallel
+conventions.
+
+## MR description template (required)
+
+Every feature or promotion MR description must include these sections (same
+set as the durable template in `docs/technical/git-workflow.md` → Merge request
+conventions). Paste them into the MR; fill each one:
+
+1. **Summary** — what changed and why
+2. **Scope** — paths/subsystems; call out deliberate non-changes
+3. **Behavior** — experience impact; no before/after comparison
+4. **Verification** — commands run and results
+5. **Tickets** — Jira keys as `https://advantone.atlassian.net/browse/<KEY>` links
+6. **Risks and follow-ups** — migrations, pin steps, known gaps
+7. **Docs** — which docs moved (or why none)
+
+Do not invent a shorter checklist. Promotion MRs use this template and the
+`promote-a-branch` skill. Human merges only — never auto-merge.
+
+Commits and scopes: `.cursor/rules/commits.mdc`. Shipping checks and deploy
+roles: `ship-a-change` and `docs/technical/deployment.md`.

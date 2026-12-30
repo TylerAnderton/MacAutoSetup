@@ -1,0 +1,33 @@
+---
+description: Generic LangGraph agent project-map pattern — fill instance facts in the consumer annex
+alwaysApply: true
+---
+
+# Project map (workflow pattern)
+
+This rule describes the **shape** every NGA LangGraph consumer should expose.
+Instance facts (package path, fixture roots, deploy jobs, Confluence folders)
+live in the consumer's workflow annex (`docs/technical/workflow-annex.md` or the path
+named in `CONSUMER.md`), not as hard-coded product paths in this module.
+
+## Expected layout
+
+- Agent package: path declared in the annex (often `agents/<agent>/`), typically
+  with `integrations/`, `nodes/`, `reporting/`, `sub_agents/`, `utils/`.
+- Hosts: typically `app.py` (`fastapi` / `azure` / `cli` / `inspect_state`) and
+  optionally `function_app.py`.
+- Pins: published **`aqurio`** wheel in the annex-declared requirements file;
+  optional `docs/llmwiki/` submodule; this workflow module at `workflow/`.
+- Docs: `AGENTS.md`, `docs/technical/INVARIANTS.md`, `docs/technical/adr/`, `docs/technical/` and
+  `docs/non-technical/` shared pages, docs guide under `workflow/docs/` (or
+  symlinked process docs), plus the filled annex.
+- Cursor: managed skills/rules/commands/**agents** are **relative** symlinks
+  into `workflow/.cursor` via `scripts/link-cursor-assets.sh`. Unmanaged local
+  names may exist beside them as ordinary files.
+- Branches: `develop` / `staging` / `main` unless the annex says otherwise.
+- Python 3.13+. Code, comments, and docs in English.
+
+## Honesty
+
+Do not invent consumer paths. Read the annex. When the annex is missing a
+required heading, stop and ask the consumer maintainer to fill it.

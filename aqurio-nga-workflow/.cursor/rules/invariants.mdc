@@ -1,0 +1,19 @@
+---
+description: Always load invariants before changing behavior — this module and the consumer
+alwaysApply: true
+---
+
+# Invariants
+
+Before changing behavior in **this** workflow module, read
+`docs/technical/INVARIANTS.md` here.
+
+Before changing graph behavior, routing, state, tools, integrations, or
+deploy wiring in a **consumer**, also read that consumer's invariants page
+(path in the workflow annex; commonly `docs/technical/INVARIANTS.md`).
+
+- Do not weaken an invariant in a skill or plan. Change the invariants page
+  (with an ADR when the decision is lasting) in the same change that needs
+  the exception.
+- Platform vs domain: reusable platform changes go to **aqurio-nga-sdk**
+  first; domain code lives under the annex agent package path.

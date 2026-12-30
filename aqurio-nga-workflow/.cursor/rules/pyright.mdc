@@ -1,0 +1,35 @@
+---
+description: Pyright and compileall with every Python change (GitLab test:lint)
+alwaysApply: true
+---
+
+# Pyright with the change
+
+GitLab `test:lint` runs `compileall` then `pyright` (1.1.411, pinned in the
+shared graph-deploy pipeline included by `.gitlab-ci.yml`;
+`typeCheckingMode=basic`, `include = ["agents"]` in `pyproject.toml`). A
+Python change is not done until that check has no new errors on the files
+you touched.
+
+Skip for pure Cursor/docs edits unless you edited Python.
+
+From the repo root, after the unit tests for the change:
+
+```bash
+python -m compileall -q -f agents app.py app_config.py function_app.py
+pyright <touched.py> …
+pyright
+```
+
+If `pyright` is missing: `pip install pyright==1.1.411`.
+
+- Do not introduce new errors. If the baseline is not zero, compare the count
+  against `origin/staging` rather than silencing what was already there.
+- Do not add `# type: ignore` or widen a type to `Any` to get green; fix the
+  narrowing (`isinstance`, an early return) instead.
+- `callable(getattr(...))` narrows to `Callable[..., object]`; do not
+  `await fn(...)` — use `await maybe_await(fn(...))` from
+  `aqurio.utils.async_call`.
+- For the last model reply use `Helper.latest_ai_message(state)` and check it
+  (`if ai and ai.tool_calls`). `(state.get("messages") or [None])[-1]` stays
+  `… | None` to pyright even after `isinstance(last, AIMessage)`.

@@ -1,0 +1,23 @@
+---
+description: How skills in this repo are written and kept honest
+globs: .cursor/skills/**
+alwaysApply: false
+---
+
+# Skills
+
+A skill is followed, so a wrong one is worse than none.
+
+- One folder per skill: `.cursor/skills/<name>/SKILL.md`, `name` equal to the
+  folder. `description` says what it does and contains **"Use when"** — that
+  sentence is what decides whether it gets loaded.
+- Name real things. Every backticked repo path must exist and every node name
+  must be a node in `agents/<agent>/graph_builder.py`. `tests/unit/test_skills.py`
+  enforces both; run it after editing a skill.
+- Derive, don't list. Point at the file that holds a list (`_RESUME_AGENTS`,
+  `EHR_BY_INTEGRATION_ID`, `sub_agents/`) instead of copying it into prose.
+- End with how to know it worked: the tests to run and what to look for.
+- No PHI, SIP telephone numbers, transcripts, tokens, or secret values — not
+  even as examples.
+- Adding or renaming a skill: update the skills table in `AGENTS.md` and
+  `docs/README.md`.

@@ -1,0 +1,20 @@
+---
+description: NGA llmwiki — cross-project map at docs/llmwiki
+alwaysApply: true
+---
+
+# llmwiki
+
+Cross-project NGA map lives in the SHA-pinned submodule **`docs/llmwiki`**.
+
+- For topology, env map, sibling projects, or homeless artifacts: read
+  `docs/llmwiki/` first (then follow links into project docs).
+- How to vend/pin: `docs/llmwiki/CONSUMER.md`. Doc/contract placement:
+  `docs/llmwiki/DOCUMENTATION.md`. Updates: `docs/llmwiki/CONTRIBUTING.md`.
+- Project ADRs / `docs/technical/INVARIANTS.md` remain authoritative. Do not copy full
+  bodies into the wiki.
+- Never put PHI, SIP TNs, transcripts, secrets, or secret-bearing values in
+  the wiki (`docs/llmwiki/SECURITY.md`).
+- Keep the submodule at the pinned SHA (`git submodule update --init`). Do
+  not silently track `main` tip in CI or answers.
+- When a change needs a wiki update, use the **llmwiki** skill.

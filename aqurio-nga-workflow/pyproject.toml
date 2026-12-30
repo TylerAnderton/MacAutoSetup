@@ -1,0 +1,33 @@
+[project]
+name = "aqurio-nga-workflow"
+version = "0.1.0"
+description = "Shared Cursor skills, rules, commands, and process docs for NGA LangGraph agents"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pyright",
+    "pyyaml",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "scripts", ".cursor/skills/build-a-multipage-lucid/scripts"]
+
+[tool.pyright]
+include = [".cursor/skills/build-a-multipage-lucid/scripts", "scripts", "tests"]
+exclude = ["**/__pycache__", ".venv"]
+pythonVersion = "3.13"
+typeCheckingMode = "basic"
+reportMissingTypeStubs = false
+reportMissingImports = false

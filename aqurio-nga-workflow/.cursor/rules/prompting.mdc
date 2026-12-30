@@ -1,0 +1,19 @@
+---
+description: No negative prompting; never assert on prompt or tool-description text
+alwaysApply: true
+---
+
+# Prompting and prompt tests
+
+When editing system prompts, tool `Field(description=…)`, or other model-facing
+instructions: **no negative prompting**. Do not add banned-phrase lists or
+“do not say …” catalogs. Prefer removing or shortening instructions when the
+same behavior can be achieved by deletion or consolidation.
+
+**Never assert on system-prompt or tool-description string contents** in unit
+tests. Assert the route taken, the state written, or a rule the prompt
+establishes — not that a phrase appears in a prompt or tool description.
+
+Detail: [`docs/technical/design-rules.md`](../../docs/technical/design-rules.md) (Prompts / Tests
+and prompts). Skills that change what the agent says or tool descriptions must
+follow that page.

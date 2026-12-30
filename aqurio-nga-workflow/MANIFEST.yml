@@ -1,0 +1,53 @@
+# Managed Cursor assets symlinked into consumer/.cursor/
+skills:
+  - add-a-backend-call
+  - add-a-sub-agent
+  - add-a-tool
+  - build-a-multipage-lucid
+  - bump-the-sdk
+  - change-how-the-agent-decides
+  - change-the-kpis
+  - change-what-the-agent-says
+  - evaluate-cli-fixtures
+  - fetch-session-transcripts
+  - fill-a-jira-ticket
+  - generate-mermaid
+  - generate-policies-csv
+  - hand-a-caller-to-a-person
+  - implement-with-tdd
+  - llmwiki
+  - lucid-diagram-conventions
+  - onboard-a-site
+  - plan-a-change
+  - promote-a-branch
+  - release-ticket
+  - repin-workflow
+  - run-and-debug-the-agent
+  - seed-test-suites
+  - ship-a-change
+  - sync-docs-to-confluence
+  - understand-the-tests
+  - write-a-flow-walkthrough
+rules:
+  - agent-graph.mdc
+  - commits.mdc
+  - git-workflow.mdc
+  - invariants.mdc
+  - llmwiki.mdc
+  - lucid.mdc
+  - project.mdc
+  - prompting.mdc
+  - pyright.mdc
+  - skills.mdc
+  - tests.mdc
+  - workflow.mdc
+commands:
+  - adr.md
+  - generate-mermaid.md
+  - workflow-sync.md
+agents:
+  - domain-reviewer.md
+  - fastapi-host-reviewer.md
+  - langgraph-reviewer.md
+  - security-reviewer.md
+  - test-gaps-reviewer.md

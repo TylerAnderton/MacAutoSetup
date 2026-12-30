@@ -1,0 +1,27 @@
+---
+description: Lucid diagrams — load lucid-diagram-conventions for any Lucid or Lucidchart work
+alwaysApply: false
+---
+
+# Lucid diagrams
+
+For any Lucid, Lucidchart, or Lucid flowchart request:
+
+1. Load `lucid-diagram-conventions` first and follow it.
+2. For multi-page or page-by-page work, also load `build-a-multipage-lucid`.
+3. When the content source is a new or updated layperson walkthrough, use
+   `write-a-flow-walkthrough` before diagramming.
+
+Hard limits for every Lucid task:
+
+- Make all Lucid MCP calls yourself. Do not hand them to a subagent.
+- Lucid is already authenticated. On a tool error, report it and stop. Do not
+  search for, read, or decrypt credentials (cookies, keychain, Cursor's internal state database,
+  token caches, `*token*` files), and do not run the MCP sign-in tool unless the tool
+  result says authentication is needed.
+- Large specs go inline in the specification argument; there is no file-path
+  form. Scratch files live under `/tmp/lucid/` only, never in the repo.
+
+Do not invent a different color table, node size, or page order. Prefer the
+code under `agents/<agent>/` when a walkthrough and the code disagree, and say so
+on the page.

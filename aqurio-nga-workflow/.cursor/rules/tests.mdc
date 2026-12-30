@@ -1,0 +1,46 @@
+---
+description: Every change ships with tests for that behavior
+alwaysApply: true
+---
+
+# Tests with the change
+
+Do not ship a feature, fix, or fixture without tests for that behavior. The
+code is not done until coverage exists and passes.
+
+- Pytest suites live under the repo **root-level `tests/`** directory (for
+  example `tests/unit/`), not under the agent package.
+- New or changed behavior in `agents/<agent>/` → add or extend
+  `tests/unit/test_<area>.py` (happy path + the edge the change exists for).
+  Prefer the existing file for that module; create one only when none fits.
+- Build state with `tests/support.py` (`make_state`, `family_payload`,
+  `patient`), not hand-rolled dicts, so reducers match the real graph.
+- New or changed CLI graph path → add or update JSON under that agent's
+  fixture root as `tests/<fixtures>/<clinic-or-agent>/<task-or-purpose>/`
+  (never a `tickets/` directory; never an `input/` **subdirectory** — every
+  fixture is already an input file). A site may still keep a default
+  `tests/<fixtures>/<site>/input.json` at the site root. Write fixtures with
+  RED when behavior lacks coverage. Synthetic `ani` / `dnis` and patients
+  only — never a real number or person. Do not hardcode absolute calendar
+  dates or ages; derive relative ranges from clinic now. Write committed JSON
+  with `ensure_ascii=False` (real Unicode, no `\uXXXX` escapes). Do not assert
+  on system-prompt or tool-description string contents — assert routes, state,
+  or rules instead (also `.cursor/rules/prompting.mdc`).
+- No Jira ticket key in a test file name, test name, fixture name, or a
+  comment that only cites the ticket. Name the behavior. See
+  `docs/technical/git-workflow.md`.
+- Do not call live OpenAI / EHR / Azure / Langfuse. Mock I/O. A stubbed model
+  or EHR client must be awaitable (`AsyncMock`), because handlers `await` it.
+- Pure Cursor/docs (`.mdc`, `SKILL.md`, `AGENTS.md`):
+  `tests/unit/test_docs_honesty.py` and `tests/unit/test_cursor_assets.py`
+  still run and must pass.
+
+Then, from the repo root (what GitLab `test:pytest` runs):
+
+```bash
+pytest tests/unit/test_<area>.py -q --tb=short
+pytest tests/unit -q --tb=short
+```
+
+Then pyright (`.cursor/rules/pyright.mdc`). Do not introduce new failures.
+Leave the tree uncommitted until the user asks to commit.

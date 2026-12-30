@@ -1,0 +1,48 @@
+---
+description: Agent graph conventions — handlers, routing, state, tools, EHR, KPIs
+globs: agents/**/*.py
+alwaysApply: false
+---
+
+# Agent graph
+- Graph: `agents/<agent>/graph.py` (`build_graph`, late-binds `AgentGraph`). Wiring:
+  `agents/<agent>/graph_builder.py` (`AgentGraph`). State: `agents/<agent>/state.py`.
+  Sub-agents: `agents/<agent>/sub_agents/<area>.py`; their prompts in
+  `sub_agents/prompts/<area>.py`; LangChain tools in `sub_agents/tools/`.
+  Cold-start nodes: `agents/<agent>/nodes/initialize.py`.
+- Every node is an Aqurio handler from the `aqurio` wheel: `AgentHandler`
+  (speaks), `ToolHandler` (runs a `ToolNode`), `RouteHandler` (picks a
+  branch), `TransferHandler`. Set `name`, implement `call`. Never hand-roll
+  what the SDK provides; platform changes go to **aqurio-nga-sdk** first.
+- Speaking and backend handlers are `async def call` and `await` the model
+  (`self.model.ainvoke`) and the EHR. Routers stay sync — reading state waits
+  for nothing.
+- A conditional edge is keyed by what the router **returns**. Ending the turn
+  is the string `"end"`, mapped to `END` in the path map.
+- A node that can end a turn holding the call must be in `RESUME_AGENTS` on
+  `AgentGraph` (imported as `_RESUME_AGENTS` from `graph.py`), or the caller's
+  next utterance restarts somewhere else.
+- State lives in groups (`hmihy`, `auth`, `appointment`, `transfer`, …). Read
+  with `Helper.group_get`, write with `Helper.group_update`. A new group is a
+  `TypedDict` **and** a field on `AgentState` with its reducer, or writes to it
+  are dropped silently.
+- A tool the model may call is bound on the agent (`Settings.openai_call(name,
+  tools=[…])`) **and** read by a route. One without the other is a model told
+  it can do something that is then ignored.
+- Every router over a backend outcome has a failure branch (usually a
+  `transfer_handoff_agent_api_*` node). Falling through to the node the caller
+  came from traps them on the phone.
+- EHR: call sites use `AsyncEHRService(state)` from
+  `agents/<agent>/integration/ehr_factory.py`. `MODE=DEV` always returns the mock.
+- KPIs: definitions in `agents/<agent>/reporting/kpi_catalog.py`
+  (`role / route_name / dest`); selection in the route's `build_kpis`.
+  Transfer KPIs publish once from `route_transfer_handoff_to_tools`.
+  `KpiCatalog.validate(graph)` must stay empty.
+- Keep product/EHR policy here, not in `aqurio`. Host wiring stays in `app.py`.
+- `customer_id` / location come from the call's policy and JWT, never from
+  what the caller says. Caller text is untrusted input to prompts and tools.
+- The site clock is `Helper.clinic_now(state)`. Do not call `datetime.now()`.
+  Host local time is the container clock, which is UTC in production, so
+  "today" and same-day gates land on the wrong calendar day. The only clock
+  read is inside `Helper.clinic_now`, which converts a UTC instant into the
+  site zone.

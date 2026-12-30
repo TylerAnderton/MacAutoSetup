@@ -1,0 +1,61 @@
+---
+description: Team engineering workflow — plan, TDD, review including docs
+alwaysApply: true
+---
+
+# Workflow (team)
+
+Skip this for trivial one-offs (typo, single-line change, config tweak). For
+everything else, follow the phase order. Craft detail lives in the skills
+named below.
+
+## Phase order
+
+1. **Intake** — Clarify every unclear requirement. Soft asks: whether to use
+   a worktree; whether to delegate to subagents (default inline).
+2. **Plan** — Spec only: behavior, files by path, names and interfaces in
+   prose, test cases, acceptance criteria, and expected docs updates. No code
+   blocks. One linear flow unless tasks are explicitly for subagent
+   delegation. Detailed enough for a weaker model to implement without the
+   planning conversation. Write the plan under the Cursor plans directory in
+   the home folder. Use the `plan-a-change` skill.
+3. **Plan approval** — Do not implement until a human approves the plan.
+   Reviews block until a human decision; never treat silence or a timeout as
+   approval. Soft ask: pause after approval so implementation can run in a
+   separate handoff. Do **not** write a separate handoff markdown for that
+   pause — the approved plan is the handoff (`plan-a-change`).
+4. **Implement with TDD** — Use the `implement-with-tdd` skill: RED tests,
+   human approval of those tests, minimal GREEN implementation (including
+   required doc updates in the same change), full suite, then pyright (see
+   `pyright.mdc` / `tests.mdc`). Never edit tests to force a pass. Non-trivial
+   behavior, public API, config, or architecture updates project docs in that
+   same change (`ship-a-change`, `docs/technical/documentation.md`). Typos,
+   internal refactors, and test-only changes are exempt from doc updates.
+5. **Code review** — Blocking human review of the change, **including any doc
+   updates in the same diff**. Include a brief plain-language explanation of
+   what changed and why when opening the review. When the worktree is outside
+   the session directory, pass that worktree path into the review command the
+   engineer uses.
+6. **Commit** — Only when the user explicitly asks (`commits.mdc`). Never
+   push or open an MR unless asked. Agents never merge MRs, arm auto-merge, or
+   merge-when-pipeline-succeeds — tell the user the MR is ready.
+
+## Branch names
+
+Follow `docs/technical/git-workflow.md`: Jira key plus CamelCase brief, or kebab brief
+when there is no ticket.
+
+## Extra rules
+
+- Do not make formatting-only changes unless the user explicitly asks.
+- Silent formatter churn (whitespace, import reorder, unrelated rewrap) is
+  diagnosed in the implementation cycle **before** RED or GREEN code review:
+  inspect the unstaged diff, revert the noise or stop and ask, then open
+  review. If that diagnosis did not happen before review, leave the noise —
+  never strip it after a review that already included it, and never as a
+  last step before commit.
+- When graph structure or call flow changes, plans include Mermaid and the
+  docs step refreshes charts via `generate-mermaid`.
+- Rebase and run the full unit suite before every MR (`docs/technical/git-workflow.md`).
+- Do not modify skills installed by plugins or the skills CLI; they are
+  overwritten on update.

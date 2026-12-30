@@ -1,0 +1,42 @@
+---
+description: When and how to commit — Conventional Commits, only when asked
+alwaysApply: true
+---
+
+# Commits
+
+Do **not** create a git commit unless the user explicitly asks (commit,
+"haz el commit", "commitea", etc.). Do not push unless they ask. Do not skip
+hooks. Do not commit `.env`, `.env_*`, tokens, `local.settings.json`, or wheels.
+
+When they do ask, tests for that behavior must already exist and
+`pytest tests/unit` plus `pyright` must be green. Use Conventional Commits
+(English, imperative, subject ≤ 72 chars):
+
+```
+<type>(<scope>): <summary>
+```
+
+Types: `feat` `fix` `docs` `refactor` `test` `chore` `ci` `build` `perf`
+
+Scopes (omit when repo-wide). Portable defaults:
+
+| Scope | Covers |
+|---|---|
+| `<agent>` | `agents/<agent>/` graph, state, sub-agents, prompts, tools |
+| `ehr` | `agents/<agent>/integration/` vendor clients and factory |
+| `kpi` | `agents/<agent>/reporting/` and route `build_kpis` |
+| `host` | `app.py`, `app_config.py`, `function_app.py` |
+| `deps` | the `aqurio` pin and other dependency / submodule pins |
+| `skills` | `.cursor/` rules, skills, commands |
+
+Extra scopes come from the consumer annex. Examples:
+
+- `fix(<agent>): route insurance failure to the submit-failure handoff`
+- `feat(ehr): add the vendor adapter behind the EHR factory`
+- `chore(deps): bump aqurio to 0.20260929.1`
+- `docs(skills): add the onboard-a-site skill`
+
+One logical change per commit when practical. Subject says why, not a file
+list. MR target follows `docs/technical/git-workflow.md`; reference the GitLab issue
+(`#<n>`) or Jira key when there is one.
